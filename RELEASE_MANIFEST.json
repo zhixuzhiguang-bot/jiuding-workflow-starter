@@ -1,0 +1,37 @@
+{
+  "version": "0.1.0",
+  "encoding": "UTF-8",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".gitignore": "4fdcebb5ad927240ada310b356bb9fa59a82abd046b9256fefb4345abf373d9c",
+    "CLI_TECHNICAL.md": "4477c36dfd1bd32925e3257e1ea9b35f7df6d7033825063008923ff87c19089d",
+    "docs/ARCHITECTURE.md": "3e0cbcc28302c6380d15c67894ad29e2238ed18371f08a63756ebb17b2604ea8",
+    "docs/OPERATIONS.md": "15fa3332b0c56db32d1659237caa7eb6339e3681a7b6699334243deeca32d827",
+    "docs/PRIVACY_AND_RELEASE_BOUNDARY.md": "f71514ff858836bec1a52c91bc459c87a4bade82987f8de474af06923860a41b",
+    "docs/START_HERE.md": "2c64a8cb515684286c03f4931d9d324faf33f969b70f2324f5197a42064054ae",
+    "LICENSE": "1c40d4677f2f5672990fab27dcc1e696e065b6cc1a20374b4f8f33cf7de788ec",
+    "README.md": "a14177543553a3ed8659a9ea627f7fc499c31ff65055821ef436b0430aaf9907",
+    "scripts/workflow.py": "a0f58004b507522d72ec22d99831f9a26dff11d594b5fc8adf1f9d5574722b70",
+    "skills/annotation-review/SKILL.md": "a2e314c08bd090814658a4899f7bf472cff94608874276d88f50aaa12c7b8d11",
+    "skills/artifact-delivery/SKILL.md": "5fb5deae202295bfcc8394e9451729cbca0d855c2198675066b1232daac6069d",
+    "skills/draft-revision/SKILL.md": "5d6bfd777535eddf16d75917777209b28aa75b3ced9b9409c5927e4b89a3c250",
+    "skills/email-workflow/SKILL.md": "bf6cab8395716a6764efdc1e0d292e90db7d1be1c2179de3e26ca7c1655bb406",
+    "skills/independent-verification/SKILL.md": "f9237f1c0e834fc6e34c267036e6d83b07067cb1c89c8c9d0784cd92a907b085",
+    "skills/proposal-writing/SKILL.md": "781680e3c2f3d78398b3e66f372a54379414a59a2885cdc33080516daf99726e",
+    "skills/research-computation/SKILL.md": "68d972f4a131a9c7430451d7c6e32af762c464aa06453b1faeefe9d16ae1059a",
+    "skills/statistical-report/SKILL.md": "b93f226db074ed3530392f17d5b80616dc42ff5716c2ac815e04c02f1261753c",
+    "skills/task-continuity/SKILL.md": "1e222f0a4af60499788e8a9b666a1f30ec6c2c9c508d178a620ddd60c18e2ff2",
+    "templates/workspace/AGENTS.md": "8111b174cd419c0baae6b965e408f6491e05a1fb655afe5510383161c5d81021",
+    "templates/workspace/local/config.json": "6e722c0b9ac874f3ed78c82c71087a0895cf1f6ce45222031323234b41708c82",
+    "templates/workspace/local/memory.md": "f1cd1937409b7d854fe60385517b7bd8d2d69b0762873f4078d48ec9a7f70079",
+    "templates/workspace/local/task_registry.json": "220db6c1ebfb2572a0eb6237bc747341708900cbed9466db621950f6ec67696b",
+    "tests/test_workflow.py": "6fbf7a9d04626c6cf842e9b43a4229c78fad46690f1454566aeef621a5d24320"
+  },
+  "excludes": [
+    "Git metadata and history",
+    "initialized workspaces",
+    "private repository",
+    "local-only memory",
+    "verification records"
+  ]
+}

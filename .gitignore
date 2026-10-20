@@ -1,0 +1,13 @@
+/local/
+/my-assistant/
+/my-workspace/
+/dist/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
