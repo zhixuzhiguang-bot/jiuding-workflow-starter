@@ -1,0 +1,7 @@
+{
+  "tasks": [
+    {"id": "t0001", "resources": {"cpu": 1, "memory_mb": 64}, "dependencies": [], "estimated_duration_s": 30},
+    {"id": "t0002", "resources": {"cpu": 1, "memory_mb": 64}, "dependencies": [], "estimated_duration_s": 60},
+    {"id": "t0003", "resources": {"cpu": 1, "memory_mb": 64}, "dependencies": ["t0001", "t0002"], "estimated_duration_s": 10}
+  ]
+}

@@ -4,9 +4,11 @@
 
 This is a local workflow starter for Codex, with portable roles, skills, private-memory templates, and an offline initializer. It is **not** a standalone AI model, hosted service, or autonomous multi-agent server. You supply the host application, model access, and any service connections.
 
+版本：`0.2.0`。包含JD-P001—033全部33项可迁移协议，保留原12技能目录；新增工具连接、事件分流与完整角色流程；详见 [操作指南](docs/OPERATIONS.md)。
+
 ## 快速开始
 
-需要 Python 3.10 或更高版本。初始化工具只使用标准库，无须安装 Python 第三方依赖。
+需要 Python 3.10 或更高版本。初始化工具只使用标准库；各小工具的运行依赖按其README安装。
 
 下载本仓库 ZIP 并解压，或使用 Git 克隆。进入仓库目录后运行：
 
@@ -51,3 +53,7 @@ python -B -m unittest discover -s tests -v
 ## License
 
 本仓库原创代码、模板和流程说明采用 [MIT License](LICENSE)。不包含 Codex、模型权重、第三方插件或第三方文章的授权副本；这些产品与材料遵循各自条款。
+
+## 完整协议与工具
+
+[33项协议入口](skills/PROTOCOL_INDEX.md)和[本地输入绑定](skills/LOCAL_INPUTS.md)随初始化安装。若发行目录含tools/，初始化器会把源码和配置样例一并复制到工作区tools/。工具实际安装、基础功能测试和认证步骤由各工具README说明。新设备填写本地账号与角色配置后再启用外部连接；脚本采集/空轮与模型语义处理分开。

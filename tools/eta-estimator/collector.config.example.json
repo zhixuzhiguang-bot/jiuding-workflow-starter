@@ -1,0 +1,9 @@
+{
+  "large_root": "/project/large",
+  "fixed_root": "/project/fixed",
+  "cache_path": "/project/cache/eta.json",
+  "slurm_user": "YOUR_SLURM_USER",
+  "prior_measurements": "/project/cache/measurements.json",
+  "pool_database": "/project/local-disk/pool.sqlite",
+  "drain_workers": "/project/drain_workers.json"
+}

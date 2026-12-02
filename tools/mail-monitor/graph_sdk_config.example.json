@@ -1,0 +1,11 @@
+{
+  "auth_backend": "powershell",
+  "tenant_id": "YOUR_TENANT_UUID",
+  "account": "reader@example.org",
+  "baseline_utc": "2026-01-01T00:00:00Z",
+  "interval_seconds": 1800,
+  "state_dir": "state",
+  "codex_cli": "codex",
+  "expected_account_id": "YOUR_GRAPH_ME_OBJECT_UUID",
+  "powershell_exe": "pwsh.exe"
+}

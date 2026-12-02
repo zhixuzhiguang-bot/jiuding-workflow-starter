@@ -1,14 +1,52 @@
 ---
 name: annotation-review
-description: Process annotations on a report or manuscript by separating mandatory changes from questions, answering questions from the actual evidence, and tracking every annotation to resolution.
+description: Process the user's annotated reports or manuscripts by separating mandatory changes from questions, answering questions against the actual text and results before revision, and tracking every annotation through confirmation and completion.
+metadata:
+  protocol_id: JD-P001
 ---
 
-# Annotation Review
+# JD-P001 · 批注处理与确认
 
-Read the annotated artifact together with the authoritative underlying text, results, and sources. Inventory every annotation with a stable local label and classify it as a required edit, factual question, methodological question, ambiguity, preference, or unresolved decision.
+用于 用户 发来带批注的 PDF 或文稿，并要求“处理批注”“一样的流程”或“按照之前标准处理”。这是批注闭环流程；稿件增量编辑沿用 draft-revision，统计方法与行文分别沿用 consulting-methodology 和 consulting-writing。
 
-Answer questions before revising when the answer affects the edit. Use the actual result or source; do not infer a response from the annotation alone. If evidence is missing, mark the item unresolved and identify the smallest needed input.
+## 先读批注和被批注的对象
 
-For each annotation record the proposed response, affected location, action, evidence, and status. Preserve the author's claims and organization unless a substantive change is explicitly accepted.
+保留用户原文件，定位对应源稿。提取每条有效批注的页码、原文、类型、定位范围和关联文字/图表。PDF 的链接和无内容 Popup 不算独立意见；回复批注保留关联，不机械重复计数。文本提取不能确定指向时，渲染该页核对高亮位置，不能猜“这两个”指什么。
 
-Completion requires a one-to-one reconciliation: resolved, declined with reason, or awaiting decision. Re-render the final artifact and confirm that edits did not break references, tables, figures, or surrounding text.
+建立本轮清单，至少区分：必须落实的 requirements、先回答的问题、明确要求保留的内容，以及尚未采纳的建议。混合批注可拆条，保留原始编号映射。肯定某张图并要求保留，也属于约束。
+
+## 批注逐条分流
+
+Overleaf批注中的 agree、approved、approve 明确认可的该处新公式或文字，直接替换对应原文。disagree、disapprove 依用户具体指示修改对应处；具体修改方向缺失时仅澄清该条。问句保留原结果，只在原结果旁用红框补充回答，交用户判断，不把提问当作改稿授权。
+
+已明确认可或有明确修改指示的条目直接推进，不受其他待答问句拖延；必要连带修改继续按[JD-P005](../draft-revision/SKILL.md)限定范围，并保留批注到修改位置的对应记录。
+
+## 问题先回答，确认后改稿
+
+对尚待确认的问题，先回答再按决定改稿。初轮可以读取源稿、代码和结果、核验数据、保存清单及明确的长期要求；不能在确认前修改文稿、运行会改变分析结果的重算或派发改稿。独立 Task 可先做只读核验和问题解答。用户之后已明确确认的事项不重复询问；新的明确指令优先。
+
+按原批注顺序给出简明答案，并指出页码和所指对象。解释统计量、比较方向、样本单位、分母或样本数时查真实表格与实现；必要时给具体例子。不以泛泛的统计知识代替本项目的答案。分清原稿实际做法、用户要求及建议修改。若问题揭示错误，直说错误和影响范围，不先默默改掉。
+
+将必须澄清的歧义集中提出，例如相似度的两个集合尚未定义。不得用复杂模型掩盖研究对象不清，也不得把待确认选择当成已批准口径。
+
+## 确认后执行并核销
+
+将用户逐项回复映射到清单，保留“暂不动”“移入附录”“删除”“保留”等差别。方法变化交九章核定，代码计算交公输，仍使用正式独立 Task。明确源稿、允许调整范围、保留项和验收标准。
+
+用户要求先补充、确认后合并时，补充稿与原报告分别保留；完成补充不等于获准合并。既有研究问题和新增问题分开核对，复用已验证的内容，仅补齐缺项。
+
+在原稿上最小增量修改。用户明确要求的组织调整必须落实，但可复用的段落、图表、代码仍保留。逐项记录修改位置与证据，检查摘要、正文、图表、附录是否一致。未完成项明确列出，不用“已全面修改”代替核销；按下述已裁决批注清理规则完成正文核销，历史依据另存。
+
+## 已裁决内容定稿与批注清理
+
+用户 已作出 approve/agree 或 disapprove/disagree 决定后，落实该决定，将对应公式、文字与结构固定为正式正文；同时删除该条对应的助手旧 comments/建议框和 用户 的 comments，不在当前正文重复保留已解决的讨论。拒绝建议时保留或恢复用户决定采用的版本。修改方向尚不明确的条目先澄清具体缺口；尚未裁决的问题保留问题及旁边的回答供判断。
+
+已定稿部分后续按 JD-P005 保持稳定，除非 用户 再提出修改或有必须处理的连带一致性问题。批注原文、决定及修改对应关系保存在本地版本历史/清单中，供追溯；归档不要求正文继续展示已解决批注。
+
+## 哪些内容进入长期规则
+
+报告中无法比较的类别或条目不能直接消失，应保留并标 NA，同时注明实际原因；样本量不足不写成“不适用”。具体最低样本量按项目已批准口径执行，不把某篇报告的5个样本门槛泛化为所有项目规则。为解释平均方式等普通操作，不另造术语，用常见名称和简短文字说明。
+
+跨项目适用且已明确确认的要求写入对应 skill 或长期偏好；本项目的研究顺序、分析单位、比较定义、保留图表等留在项目清单。问句、探索建议和未确认阈值不能升级成永久规则。适用范围不清时先按本项目处理。
+
+本流程不新增邮件、上传、发布或重新计算的授权。交付与外部动作按本轮用户要求执行。

@@ -1,18 +1,37 @@
 ---
 name: independent-verification
-description: Perform a separate final verification of an engineering or analytical deliverable, checking algorithm-to-code consistency, result-to-report transcription, and text in that order.
+description: Perform the user's final verification in a separate independent Task, limited to code matching the approved algorithm, direct code outputs matching report numbers, and obvious violations of applicable writing skills.
+metadata:
+  protocol_id: JD-P008
 ---
 
-# Independent Verification
+# JD-P008 · 独立最终核验
 
-Use a reviewer separate from the producing workflow when independent verification is required. Give the reviewer the final candidate, governing method or specification, verified inputs/results, and acceptance criteria without priming it with the producer's desired conclusion.
+本协议涉及公输代码任务链时，JD-P023 默认不启用，exploration 阶段不执行。仅在九章明确判断该任务链结果可信、任务链明确进入正式开工阶段，或 用户 明确确认启用三种条件之一成立后，加载并执行 [JD-P023 公输模块化开发、配对验证与任务闭环](../modular-coding/SKILL.md)，记录启用依据及范围。具体拆分方案和工程近似按该协议交 用户 确认；其余情形继续执行本协议。
 
-Check in this order:
+正式启用 JD-P023 的任务链，由九章按其整链验收流程完成最终验证；涉及报告时同时核对 JD-P008 的数字与文字检查项。其他工程交付按 JD-P008 建立独立检查 Task。
 
-1. **Algorithm to code** — confirm that implementation, data scope, parameters, branches, seeds, and exclusions match the approved method.
-2. **Results to report** — independently reconcile counts, estimates, uncertainty, tables, figures, captions, and stated exceptions with final outputs.
-3. **Text and presentation** — check claims, limitations, references, internal consistency, and rendered artifacts.
+独立核验覆盖以下三项。
 
-Record evidence and severity for each finding. A producer's self-check cannot substitute for this pass. After repairs, verify the actual repaired candidate again; do not approve based on a promised change.
+核验流程设计或简化时先用 [JD-P029](../verification-design/SKILL.md)，据具体错误确定最小证据、范围与时点。科学结果仍核对批准的统计对象、配对与独立单位、失败分母及输出对应关系。
 
-Independent verification evaluates the authorized scope. It does not grant permission to change the model, publish, send, deploy, or overwrite authoritative results.
+## 核验范围
+
+1. **代码是否匹配算法。** 对照用户已确定的算法或模型，检查实际代码是否正确实现，包括影响结果的输入、参数及处理规则。批准方案是比对基准，不另行重审研究方案或增加方法。
+2. **代码直接输出是否对得上报告数字。** 将实际代码运行产生的结果与报告正文、表格和图中的相应数字逐项核对，允许一致的四舍五入。已有可追溯的直接运行输出即可使用；不能只比较两份转抄结果。不默认重跑全部计算，只有发现具体疑点或缺少必要输出时才做针对性运行。
+3. **有没有明显违反写作规范。** 只检查本项目适用 skills 中已经设定的写作规范是否有明显违反；不扩展成全面润色、重新排版或重写，不自创新标准。
+
+不将全量复算、源码包重编、逐页像素比对、所有文件哈希或额外审查轮次作为常规独立核验门槛。确有具体问题时，只补充定位和确认该问题所必要的检查。
+
+## 执行与闭环
+
+- 本协议负责的每个工程交付轮次新建一个可见的独立检查 Task；原作者自检、九鼎浏览或临时 subagent 不能替代。常规建 Task 已获用户授权，无须再次询问。
+- 提供确定的算法、实际代码、直接运行输出及待交付报告的路径与版本；仅补充本次比对所需材料。缺少必要依据记为“材料不足”，不适用的项记为“不适用”。
+- 回传简短记录：版本、三项结论（通过／需修复／材料不足／不适用）、具体问题及证据位置。发现问题交原执行 Task 修复，同一检查 Task 只复核修复和受影响部分；结论须对应最终交付版本。
+- 九鼎确认问题闭环并交付后，将核验记录和 Task ID 保存到项目目录，调用 `set_thread_archived` 归档检查 Task，保留原执行任务及核验记录。未闭环不提前归档。
+
+核验本身不增加对外发送、发布或更改模型的授权。
+
+## 组级衔接核验
+
+先按运行合同检查各组输入输出衔接、数据与种子、统计对象及代表性结果，再核对直接输出与报告。结果不符时记录最小反例和受影响范围，定位组内实现。已确认的组级衔接和可追溯输出用于本轮判断。

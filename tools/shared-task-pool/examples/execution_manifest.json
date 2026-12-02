@@ -1,0 +1,7 @@
+{
+  "tasks": {
+    "t0001": {"argv": ["python", "-c", "import pathlib,sys; pathlib.Path(sys.argv[1]).write_text('done', encoding='utf-8')", "{attempt_dir}/done.txt"], "success_files": ["done.txt"]},
+    "t0002": {"argv": ["python", "-c", "import pathlib,sys; pathlib.Path(sys.argv[1]).write_text('done', encoding='utf-8')", "{attempt_dir}/done.txt"], "success_files": ["done.txt"]},
+    "t0003": {"argv": ["python", "-c", "import pathlib,sys; pathlib.Path(sys.argv[1]).write_text('done', encoding='utf-8')", "{attempt_dir}/done.txt"], "success_files": ["done.txt"]}
+  }
+}

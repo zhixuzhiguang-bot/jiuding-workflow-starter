@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+state/
+local-state/
+backups/
+*.sqlite*
+*.xlsx
+*.exe
+*.dll
+*.lnk
+*.log
+config.json
+graph_sdk_config.json
+graph_config.json

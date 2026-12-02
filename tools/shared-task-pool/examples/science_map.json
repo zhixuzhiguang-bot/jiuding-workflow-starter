@@ -1,0 +1,8 @@
+{
+  "description": "独立的人类解释示例；不导入任务池数据库。",
+  "tasks": {
+    "t0001": {"scenario": "示例场景甲", "replicate": 1},
+    "t0002": {"scenario": "示例场景甲", "replicate": 2},
+    "t0003": {"purpose": "检查两个示例输出"}
+  }
+}

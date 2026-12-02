@@ -1,14 +1,58 @@
 ---
 name: statistical-report
-description: Turn verified statistical results into an evidence-led report whose prose, tables, figures, and source files are traceable to the analysis. Use after results exist, not to invent or change the model.
+description: Turn the user's verified statistical results into concise evidence-led reports, figure-rich LaTeX deliverables, or short collaborator updates. Use after analysis results exist; this does not authorize model changes or email sending.
+metadata:
+  protocol_id: JD-P013
 ---
 
-# Statistical Report
+# JD-P013 · 统计结果报告与更新
 
-Start from verified outputs and research questions. Every claim traces to a result, table, figure, diagnostic, or labeled interpretation.
+新写或修改文稿先执行[中文审阅与锁版英文直译](../MANUSCRIPT_LANGUAGE_WORKFLOW.md)。本协议的组织、措辞与删减在中文审阅阶段落实；中文锁版后的英文逐句直译遵守该流程。
 
-Keep methods proportional to the audience. State data scope, statistical object, model, uncertainty, limitations, exclusions, and unsupported cases. Do not hide negative or insufficient results.
+九章组织统计内容，公输导出真实数值与图表，九鼎审阅。优先沿用上一权威版本，按新增结果替换受影响内容；保留章节、编号与未受影响文字。用户已修改正文只允许语法修正，内容疑问另外提出。
 
-Maintain consistency among prose, tables, figures, appendices, captions, filenames, and source data. Inspect numerical transcription and render the final artifact page by page.
+更新已有报告时，先读取并执行 [JD-P005 已有文稿增量修改](../draft-revision/SKILL.md)，再组织新增结果。用户明确授权的内容修改按本轮范围执行，不把“更新报告”当作从头重写。
 
-Deliver the report, reproducible source bundle when requested, a dependency index, and a concise validation receipt. Sending or publication requires separate authorization.
+撰写 consulting 文稿或合作论文的统计章节时，同时执行 [JD-P004 Consulting 文稿规范](../consulting-writing/SKILL.md)，由该技能规定章节分工、正文与附录安排、行文及默认统计证据格式。其他类型的报告仍按本技能及用户当轮要求执行。
+
+遇到证据括号、p值、符号或图表caption规范，参见 [JD-P017 统计证据与图表呈现](../statistical-presentation/SKILL.md)。
+
+## 结果到叙述
+
+- 先建立结论与证据对应：比较对象、估计值、单位、区间、检验统计量、原始/校正 p 值及其检验对象。未知统计量留作缺项，不能凭 p 值反推或编造。
+- 用户要求时采用 `(stats=..., pvalue=...)`，同时用表头或简短方法说明标清统计量与检验。联合结构显著不等于某个斜率显著。
+- 区分点估计同号、方向区间支持、结构检验通过、时间同步，以及减速和实际下降。分母包括可估数量与支持不足数量；不把缺数据写成没有效应。
+- 跨模型差异先检查估计对象、权重、mean/median、修正、样本支持及模型搜索。给出有依据的可能原因，假设与经验发现分开。
+- 用正面统计陈述表达发现。用户要求只报告统计结论时，不反复追加“不能证明某因果”的模板句；保留理解该数字必要的检验范围与不确定性。
+
+## 团队内部报告的重点呈现
+
+团队内部阅读的 report，最重要的结论必须用加粗或少量醒目颜色突出，使读者扫描即可识别主要发现。突出结论句及其关键比较，证据与解释紧随其后；避免整段连续正文掩埋结论，也避免整页加粗或多色造成新的阅读负担。颜色应在打印和屏幕阅读中清晰，必要时与加粗结合。本条用于内部 report，不默认套用于投稿 manuscript。修改已有报告时只增加必要强调，继续保持原文结构和已确认内容。
+
+## 正文、模型定义与附录
+
+- 正文聚焦现有证据可以支持的结论。必要 limitation 通常放入附录或专门限制部分，避免让正文被自我否定式说明淹没；如果移走或省略某项限制会使核心结论产生实质误导，则必须在结论附近保留足够信息，并在附录给完整说明。
+- 每个模型章节开头先定义模型版本、结局或参照、主要解释变量、分析单位、权重及必要比较，使后续的 A/B/C 或 baseline/extended 等标签可独立理解。
+- 常见、标准方法不为显示完整而在附录重写一般理论。方法正文给足本研究如何使用、比较对象、假设与必要引用；不常见方法或项目特定改造再补公式、依据和复现细节。
+
+## 表格制作
+
+制作表格时执行[所有表格制作流程](../TABLE_PRODUCTION_WORKFLOW.md)：先CSV，实际调用指定转换脚本；风格变化新增脚本版本并保留旧版，记录CSV与所用版本及输出的关联。
+
+## 图表覆盖与交付
+
+先列图表覆盖清单：主分析各权重/尺度、重点群组、全体对照、原始与修正拟合对比、敏感性附录。每项核对文件及实际引用，防止正文保留名称但图已丢失。不要为整齐而制造未计算的对照曲线。
+
+图承担比较任务，单位、截止日期、样本支持和统计标注须与对象一致；“阶段实际斜率”不能误写为绝对值。最终 PDF 与自包含 LaTeX 包对应同一版本，检查编译、缺图、引用和明显分页问题；专业渲染操作使用可用 PDF 技能。验收深度按用户任务要求，不以细微美化无限推迟交付。
+
+科研成果完成核验准备交付时，检查 [JD-P006 邮件上下文、身份与发送核验](../email-workflow/SKILL.md) 中用户明确授予的非工作时段自动邮件交付规则，由九鼎执行并核验发送。
+
+## 简短邮件摘要
+
+用户要求研究更新时，以短 bullets 覆盖主要结果、与其他模型的差异及可能原因、额外假设及合理依据。PDF 作附件；需要源码包时一并附上。只有真实完成用户审核且用户要求时，才写“结果经本人审核”。AI中枢身份披露按当前邮件的明确要求执行。
+
+## 长文本交付前删减
+
+长篇或长段文本完成初稿或本轮修改后、交付前，额外执行[JD-P030逐段删减](../defensive-prose-trim/SKILL.md)。
+
+LaTeX交付执行[单一可编辑主文件流程](../LATEX_SINGLE_MAIN_WORKFLOW.md)，正文、表格及slides内联到主.tex；正常依赖按该流程保留。

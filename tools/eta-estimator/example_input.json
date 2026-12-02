@@ -1,0 +1,40 @@
+{
+  "sampled_at": "2000-01-01T00:00:00Z",
+  "events": [],
+  "tasks": [
+    {
+      "id": "example-task",
+      "pool": "example",
+      "state": "queued",
+      "profiles": {
+        "local": [
+          {
+            "group": "example-fit",
+            "complexity": 2,
+            "prior": {
+              "complexity": 1,
+              "seconds": 10,
+              "source": "synthetic benchmark"
+            }
+          }
+        ]
+      },
+      "requests": {
+        "local": {
+          "cpu": 1,
+          "memory_mb": 128
+        }
+      }
+    }
+  ],
+  "resources": {
+    "platforms": {
+      "local": {
+        "cpu": 2,
+        "memory_mb": 512
+      }
+    },
+    "workers": [],
+    "reservations": []
+  }
+}

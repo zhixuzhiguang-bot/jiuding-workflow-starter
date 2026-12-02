@@ -1,0 +1,7 @@
+{
+  "project_inputs": "project-inputs",
+  "telemetry_dir": "telemetry",
+  "state_dir": "state",
+  "benchmark": "benchmark.json",
+  "combined_status": "combined_status.json"
+}

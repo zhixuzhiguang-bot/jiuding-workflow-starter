@@ -70,7 +70,10 @@ def plan(source):
     source = checked_path(source)
     output = {}
     folded = set()
-    for base, prefix in [('templates/workspace', ''), ('docs', 'docs/'), ('skills', '.agents/skills/')]:
+    sources = [('templates/workspace', ''), ('docs', 'docs/'), ('skills', '.agents/skills/')]
+    if (source / 'tools').is_dir():
+        sources.append(('tools', 'tools/'))
+    for base, prefix in sources:
         root = source / base
         for p in files(root):
             name = prefix + p.relative_to(root).as_posix()
@@ -166,6 +169,8 @@ def doctor(workspace):
     count = 0
     if skills.is_dir():
         for p in skills.iterdir():
+            if p.is_file() and p.suffix.lower() in {'.md', '.json'}:
+                continue
             if not p.is_dir() or not (p / 'SKILL.md').is_file():
                 errors.append('Each skill directory needs SKILL.md')
             else:

@@ -1,18 +1,79 @@
 ---
 name: draft-revision
-description: Revise an existing document through minimal, traceable edits that preserve the author's organization, claims, figures, and tables. Use for correction or polishing, not an unrequested rewrite.
+description: Revise the user's existing text or LaTeX drafts through minimal, traceable edits that preserve organization, wording, figures, and tables. Use for updates, corrections, polishing, or extending an existing manuscript, report, or proposal; distinguish these from an explicitly requested rewrite or new work.
+metadata:
+  protocol_id: JD-P005
 ---
 
-# Draft Revision
+# JD-P005 · 已有文稿的增量修改
 
-Identify the authoritative draft and the exact requested revision scope. Preserve the author's structure, terminology, claims, figures, tables, citations, and voice unless the user explicitly authorizes a rewrite or substantive change.
+新写或修改文稿先执行[中文审阅与锁版英文直译](../MANUSCRIPT_LANGUAGE_WORKFLOW.md)。本协议的组织、措辞与删减在中文审阅阶段落实；中文锁版后的英文逐句直译遵守该流程。
 
-Separate three classes of work:
+当 用户 要求“修改、更新、完善、润色”已有文稿时，默认以现有材料为基础做必要修改，不从头重新生成。只有用户明确要求重写或另写一篇，才在其指定范围内重写；重写一节不等于重写全文。本规则适用于 text、LaTeX 及其图表，也适用于九鼎、九章和其他承担改稿工作的独立 Task。
 
-- confirmed corrections that can be applied;
-- substantive questions that must be raised separately;
-- optional improvements that remain proposals until accepted.
+## 先确定修改基线
 
-Do not strengthen conclusions, alter assumptions, change authorship, replace data, or reorganize the argument merely to make the draft resemble a preferred style. Maintain a concise change record tied to locations in the source.
+- 找到用户最后认可或亲自修订的权威版本，读取源文件及本轮要求。不能仅凭文件时间最新就覆盖用户版本，也不能以自己的旧草稿替换用户改稿。
+- 有多个版本且无法判断以哪份为准时，先确认基线；不自行拼出一篇替代稿。没有可用源稿时先查找，不能把重新生成冒充为修改。
+- 保存可恢复的修改前版本，或确认现有版本历史足以恢复。保留正在使用的宏、引用键及素材路径；交付文件组织按单一主.tex流程整合，内容与顺序保持。
 
-After editing, check cross-references, numbering, citations, tables, figures, tracked claims, and rendered output. Deliver a versioned working copy and leave the prior authoritative version intact.
+## 用户批注的执行顺序
+
+完整批注提取、先答后改和逐项核销流程见 [JD-P001 annotation-review](../annotation-review/SKILL.md)。本 skill 继续约束确认后的最小增量编辑。
+
+批注中的先答后改、requirements核销及长期规则保存统一由 JD-P001 管理；本协议不重复维护，确认后仍须遵守下述最小编辑原则。
+
+## 先结构，后段落
+
+先判断现有 organization 是否必须变化，再进入具体文字修改。
+
+- 默认保持结构稳定。只有用户指定结构变化、本轮要求造成不可避免的叙述衔接变化，或新结果使旧结构确实不再成立时，才调整结构。
+- 选择足以解决问题的最小层级：移动或修改段落能解决，就不改 subsection；subsection 能解决，就不改 section；局部 section 能解决，就不替换 chapter 或全文组织。
+- 明确每次结构变化解决什么问题。不能仅因自己偏好另一种组织、想换一种表达，或觉得重写更方便而重排全文。
+- 确有必要调整结构时，尽量移动、重组可复用内容；结构调整本身不意味着其中所有文字都要重写。
+
+## 逐段判断修改必要性
+
+对本轮影响范围内的内容逐段判断，不以整篇重新生成代替判断：
+
+| 原段状态 | 修改方式 |
+|---|---|
+| 内容正确，且不受本轮要求影响 | 原样保留，不做同义改写或顺带润色。 |
+| 大体正确，仅措辞、数字、术语或局部论述需要更新 | 尽量保持原来的词句结构，只改必要部分。 |
+| 核心内容有明显问题，局部修改无法解决 | 才考虑重写、删除或新增，范围限于受影响内容。 |
+| 是否需要改、如何改或是否改变用户意图拿不准 | 先保留原段，说明具体疑点和候选修改，向用户确认后再改该处。 |
+
+用户已明确给出的方向与修改授权，不重复请求批准。遇到待确认段落，继续完成其他已明确且不依赖该决定的修改。
+
+既有的更窄授权仍有效：用户限定“只改语法”或保护了某些内容时，不自行改论点、假设、结论强度、研究安排或署名；发现问题单独提出。后续明确授权修改某项内容时，按该项授权执行。
+
+## 图像、表格和材料同样复用
+
+- 先核对已有图表能否继续使用。内容与用途未变时，保留原图表、标题、样式和引用；不为重新排版而重新生成。
+- 数据或标注变化时，优先修改已有制图代码或表格源文件中的相关部分，沿用可用的样式、尺度及比较布局；确实失效或新增比较需要时才重做或添加。
+- 图表移动、替换或删除时，同时更新正文指向、编号、交叉引用和附录；保留仍需展示的原有结果，不因更新丢掉图表或比较项。
+- 复用素材前核对其版本、数据和适用范围。新结果推翻旧内容时，更新所有受影响处，不能为了减少改动留下矛盾。
+
+## 数据更新与旧结果退场
+
+- 当权威数据更新后，基于旧数据的结果退出当前报告，所有正文、表、图、摘要与结论引用同步更新。旧文件保留为可追溯存档，不删除，也不与新结果并列成当前证据。
+- 新增的是不同特征、品类或清楚区分的数据批次时，可作为不同分析对象并存；必须明确批次、特征与适用范围，不能把它伪装成同一数据版本的前后结果。
+- 本规则只处理版本关系，不授权自行增加变量、模型或比较。项目中尚未确认的具体删变量、模型比较和重跑要求继续留在项目 Task。
+
+## 实施和审核
+
+- 在权威源稿上做局部编辑，优先采用可核对的 patch；避免先生成整篇新稿再覆盖原文件。
+- 完成后检查 diff：每个改动都应能对应用户要求、必要的数据更新、必要的一致性修正，或已确认的问题。撤掉无依据的顺带改写、重排和格式变化。
+- 特别核对被保留的段落确实未改，以及更新涉及的摘要、结论、数字、图表、引用和附录是否一致。
+- LaTeX 按改动需要编译，检查缺图、引用和相关分页；文字稿检查修改处及上下文。验证力度与修改范围相称，不为局部更新重新跑全部分析或反复美化全文。
+- 交付简短说明改了哪些内容、结构是否变化、哪些疑点仍待确认，并提供修改后的文件；不要求用户重新审一遍没有改动的全文。
+
+## 交给独立 Task 时
+
+派发改稿任务时附上权威源稿位置或可访问文件、本轮修改范围、必须保留的内容及本 skill。要求在该基线上增量修改，回传修改文件和简短变更说明；九鼎收回后对照基线核验，不能只读新稿判断是否写得通顺。沿用既定独立 Task 分工，本 skill 不授权创建临时 subagent、对外发送或发布。
+
+## 长文本交付前删减
+
+长篇或长段文本完成初稿或本轮修改后、交付前，额外执行[JD-P030逐段删减](../defensive-prose-trim/SKILL.md)。
+
+LaTeX交付执行[单一可编辑主文件流程](../LATEX_SINGLE_MAIN_WORKFLOW.md)，正文、表格及slides内联到主.tex；正常依赖按该流程保留。

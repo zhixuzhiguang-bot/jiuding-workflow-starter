@@ -1,14 +1,42 @@
 ---
 name: proposal-writing
-description: Develop or assess a research proposal for its actual review audience using the governing call, rubric, and an approved successful example. Not a manuscript proof audit.
+description: Develop or assess the user's research proposals section by section for cross-disciplinary reviewers, using a successful example approved by the user. Not a technical manuscript proof audit.
+metadata:
+  protocol_id: JD-P010
 ---
 
-# Proposal Writing
+# JD-P010 · Proposal 讨论、写作与评估
 
-Read the current call, rubric, format limits, eligibility rules, and approved reference example before evaluating detail or structure.
+新写或修改文稿先执行[中文审阅与锁版英文直译](../MANUSCRIPT_LANGUAGE_WORKFLOW.md)。本协议的组织、措辞与删减在中文审阅阶段落实；中文锁版后的英文逐句直译遵守该流程。
 
-For cross-disciplinary review, make each section answer what is missing, what will be done, and what improves. Preserve the scientific contribution while limiting technical detail to what establishes logic, novelty, and feasibility. Do not expand the proposal into a miniature journal article.
+先确认申请场景和稿件阶段。现有素材中的已发表工作、未发表草稿、拟完成成果和探索方向须分清；不能仅因为已有草稿就把核心成果移出申请范围。
 
-Use successful examples for information density and rhetorical function, not copied wording. Separate universal requirements from project-specific datasets, budgets, personnel, algorithms, and prior awards.
+如果任务改为论文投稿定位或项目发表强度比较，参见 [JD-P016 项目贡献与投稿强度](../publication-evaluation/SKILL.md)；基金评审仍使用本协议。
 
-When revising an existing draft, preserve its organization and claims unless a rewrite is explicitly requested. Correct confirmed errors and raise substantive doubts separately.
+## 先讨论，再交专项 Task
+
+阅读用户指定的核心素材和成功案例，先给目录及每节任务，讨论主线与取舍。用户要求逐节讨论时，只将已确认部分交给已有专项独立 Task；取回初稿先审核，再给用户。主动核对回传和文件，不以派发结束本轮工作。
+
+参考成功案例的推进关系：具体重要问题 → 当前困难 → 对应研究步骤 → 预期改善 → 验证与可行性 → 资源和预算。段落接住前文的问题，不堆独立摘要式段落。标题、缩写和步骤只在帮助理解时使用。
+
+## 写作偏好
+
+直接写研究对象、目标和有依据的贡献，不罗列防御性的否定或未被要求的限制；准确表述证据和必要条件。
+
+## 面向跨学科评审
+
+- 用具体应用引入，再转成准确统计问题；具体引入顺序按本项目确认的论证组织。
+- 理论贡献说明将回答什么、改善什么。exponential decay、exact recovery 等真实研究目标可明确突出，不因“proposal”而过度弱化。
+- 技术密度以用户认可范例为尺度，不要求正文交代完整证明条件、中心估计算法或准则公式。必要技术名词用一句用途说明衔接。
+- 应用前景说明为什么值得做，不能抢走理论/方法主线；候选数据不自动变成已定实验。避免增加未确认的检测任务、标注体系、一般依赖理论或部署承诺。
+- 可行性用真实准备、资源和研究计划支撑，不虚构已获算力、设备、人员或结果。
+
+## 审核及改稿边界
+
+修改已有 proposal 时，先读取并执行 [JD-P005 已有文稿增量修改](../draft-revision/SKILL.md)，以用户当前版本为基线；初稿阶段的目录讨论流程不意味着每轮改稿都要重建结构。
+
+用户本人改过的文字为权威，只做获准的语法修改；内容、论断强度、假设、署名和安排问题单独列出。用户明确要求结构重写时按该轮范围执行。对照原文给精简修改清单，保留旧版本。
+
+最终检查重点是主线、段落承接、阶段数量一致、书目信息、预算和格式。申请当轮期限、经费限制与页数须查当前官方材料；历史成功模板不是现行制度。不要把预算评估的临时候选配置当成用户最终决定。
+
+查询申请规则时，自行下载并读取所需官方文件和相关邮件附件，无需逐次请示或通知下载动作；汇报核查结论即可。此授权不包含提交申请或对外发送。

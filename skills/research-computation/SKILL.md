@@ -1,16 +1,52 @@
 ---
 name: research-computation
-description: Run or resume reproducible statistical computation after the research object, data scope, and acceptance criteria are fixed. Excludes choosing scientific claims without domain review.
+description: Run or resume the user's statistical simulations and real-data analyses through the established research and coding Tasks, preserving the approved model and checkpointed results.
+metadata:
+  protocol_id: JD-P011
 ---
 
-# Research Computation
+# JD-P011 · 科研计算与恢复
 
-Freeze the statistical object, data definition, inclusion rules, scenarios, outputs, and acceptance tests before expensive computation. Record unresolved scientific choices rather than silently resolving them in code.
+本协议涉及公输代码任务链时，JD-P023 默认不启用，exploration 阶段不执行。仅在九章明确判断该任务链结果可信、任务链明确进入正式开工阶段，或 用户 明确确认启用三种条件之一成立后，加载并执行 [JD-P023 公输模块化开发、配对验证与任务闭环](../modular-coding/SKILL.md)，记录启用依据及范围。具体拆分方案和工程近似按该协议交 用户 确认；其余情形继续执行本协议。
 
-Preserve originals and valid results. Use versioned scripts, deterministic seeds where appropriate, checkpoints, manifests, and restart-safe outputs. Monitor long jobs from logs and checkpoints at meaningful stages.
+先恢复用户批准的模型与分析口径，再让代码尽早实际运行。九章核对研究定义，公输实施计算；使用既有独立 Task。非阻塞的报告、文献与归档工作不应拖住已具备条件的计算。
 
-Validate inputs, dimensions, missingness, ranges, and sample/time coverage. Test a representative small case before the full run. Distinguish reused verified results from newly computed results.
+## 运行合同
 
-Completion requires reproducibility evidence, result counts, exceptions, numerical checks, logs, and a mapping from code to outputs. Partial grids, intermediate success, or a running process are not full completion.
+Consulting 项目的方法选择与审查先遵循 [JD-P003 consulting 方法论](../consulting-methodology/SKILL.md)，再落实用户批准的计算合同。不要在实现阶段自行添加复杂方法或默认校正。
 
-Model or data-scope changes, uploads, publication, or deletion require current authorization.
+从用户最新报告/源码和最新明确纠正提取：响应、观测单位、估计目标、模型项、权重、时间尺度、数据范围、样本支持、修正方法、搜索空间和推断办法。写成短的 run specification 并指向权威来源。汇总方式、重采样次数、协变量和权重均属项目配置，不设全局默认。
+
+不得借“提高可靠性”加入协变量、季节项、代理变量、新筛选条件或新检验。发现模型问题先提出；实现错误可在既定口径内直接修复。
+
+## 高效执行
+
+1. 先做最小代表性试跑，检查模型矩阵、边界、缺失处理与时间成本，然后启动可恢复正式批次。大量 HPC 或本地与 HPC 联合计算按 [JD-P028](../hpc-execution/SKILL.md) 一次部署完整计算链，自动连续运行，额外评估在所需结果齐备后进行。
+2. 显式列出 scenario 矩阵，以每格状态区分成功、失败、运行中及支持不足。原始对象、随机种子、配置、代码版本与日志随结果保存。
+3. 利用已有断点、缓存和有效中间量。旧结果可帮助调试或安排搜索顺序；缩窄正式推断搜索范围须符合已批准设计或有等价性依据，不能只因旧样本选过某日期就省略其他候选。
+4. 并行度根据内存与进程实际负载确定；无实测日志不声称计算已启动。检查点按任务格保存，防止重复进程和文件竞争。
+5. 普通程序故障自行修复、续跑缺项。隔离无效结果并标明影响范围；只有影响全部结果的错误才重跑全部。输出标签修正要核对底层值未变。
+
+## 统计验收
+
+若估计包含变点搜索，bootstrap 是否重新执行完整搜索必须与批准的推断方案一致；不把固定观测变点的区间冒充包含搜索不确定性的区间。比较模型时检查搜索范围和嵌套关系。区分联合水平/斜率检验与单独斜率检验，保留原始和校正 p 值及校正范围。
+
+时序数据单独核验成熟度、样本不足时段和实际截止日期；改坐标刻度不能代替删除不合格观测。比较领域/期刊时记录实际分母、同一样本交集、重叠组成和无法估计的原因。
+
+最终交付应能由保存对象重建表图。独立科研审核通过后冻结有效结果，在新目录生成衍生报告；备份核验文件一致性。只有用户要求报告或邮件时才进入相应交付流程。
+
+## 独立验收
+
+正式启用 JD-P023 的任务链，由九章按其整链验收流程完成最终验证；涉及报告时同时核对 JD-P008 的数字与文字检查项。其他工程交付按 JD-P008 建立独立检查 Task。 具体核验项见 [JD-P008](../independent-verification/SKILL.md)。
+
+## 统计合同、重复与对照
+
+九章确定数据生成、估计对象、理论依据、评价与预期，公输实现代码、调度、断点和运行证据。验收先核对各功能组的输入输出衔接、统计对象、种子和代表性结果；结果不符时沿证据定位到组内函数。正式模块化任务按 JD-P023 的批准合同执行。
+
+使用机器学习时，合同分别列出优化既定构造损失的学习器和直接预测基线。前者沿用该方法的损失与目标，后者按已批准的监督目标训练，两者的输入、输出和评价各自注明。真值供模拟生成和评价使用，估计、调参和预测仅接收方案允许的观测信息。
+
+每个 Monte Carlo 执行任务只承接一个重复编号，可按场景、样本档或方法拆格。每个编号重新生成合同规定的全部随机数据。配对方法共享对应数据和种子，嵌套样本档用同一编号的前缀。测试集共享方式与预测目标写入运行合同。完整重复数按所有必需格完成并通过依赖校验的编号交集计算。
+
+保留旧数据、模型与有效结果，在独立输出位置保存变更。只改测试样本量且合同要求重新预测时，复用保存的训练模型并生成对应评价。单轮试跑报告该轮事实，多次重复的结论依据汇总分布、不确定性与失败分母。
+
+ETA 使用各档实测耗时、剩余格数、实际并发和依赖关系估计，说明观测时点及尚缺的速度数据。HPC 提交与恢复按 [JD-P028](../hpc-execution/SKILL.md)。

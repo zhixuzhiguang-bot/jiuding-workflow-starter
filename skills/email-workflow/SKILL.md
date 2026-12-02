@@ -1,16 +1,59 @@
 ---
 name: email-workflow
-description: Draft or send authorized professional email from the real thread with correct identity, scope, and server-side verification. Does not grant authority to make substantive decisions.
+description: Draft and send the user's authorized academic correspondence using the real email thread, correct identity and server-side verification. Includes the established student acknowledgment scope and meeting-link replies; does not authorize academic or administrative decisions.
+metadata:
+  protocol_id: JD-P006
 ---
 
-# Email Workflow
+# JD-P006 · 邮件上下文、身份与发送核验
 
-Read the complete relevant thread and verify account, recipients, subject, relationships, requested action, attachments, and current facts before drafting. Keep institutional text verbatim when required.
+先读真实往来，再写；核对实际账号、对方身份、最新请求及回复线程。不要凭名字相似选择收件人；同名或别名以真实往来核实。抄送以当前请求为准，不因原线程有多人就扩大范围。
 
-Choose sender identity and disclosure according to importance and local policy. A routine acknowledgment is not authority to decide grades, policy, employment, funding, legal matters, commitments, or exceptions.
+邮件按具体回复授权和目标语言起草，不适用[文稿中文审阅与锁版英文直译](../MANUSCRIPT_LANGUAGE_WORKFLOW.md)流程；同僚邮件均按下述最终稿审阅要求处理。
 
-Draft approval and send approval are distinct. Recheck the final message immediately before sending; materially changed content needs fresh authorization.
+## 身份与权限分别判断
 
-After sending, verify the server-authoritative sent/thread view, including account, recipients, subject, time, body, and attachments. A click, missing draft, client Outbox state, or local log is not proof.
+- 学生日常收件确认/简单转告使用用户配置的AI助手身份；正式教学、行政、研究协调按用户已授权意图以用户第一人称，默认 `Sincerely,` / `用户配置的署名`。不能仅按“收件人是学生”决定身份。
+- 用户指定的原文、落款或AI披露优先。检查是否声称用户亲自阅读、审核或采取行动，必须有事实依据。
+- 给所有同僚的邮件，包括简短确认，均先向用户展示完整最终草稿（收件人、主题、正文），收到明确发送指示后再发；已审同版收到发送指示直接执行。不以“不重要”或“只是收到谢谢”免审。其他需要自行补充实质内容的重要邮件也先展示完整最终稿供用户审阅。
 
-Do not store full threads or personal data merely to learn style.
+- 具体“发给某人、回复某事”是该动作授权，已有明确授权不重复询问，但遵守上述同僚邮件最终审阅要求。纯草拟或赞同措辞不自动等于发送；学生收悉和成果通知仅沿本地明确启用的授权执行。实质决定权限不随发信权限扩大。
+- 孔璋可经独立Task起草，九鼎负责审核并亲自执行发送；不将邮箱控制交给孔璋。
+
+处理学生例行收悉时读取 [references/student-ack.md](references/student-ack.md)。其他邮件按当次任务或明确长期授权，不将该持续范围套用到所有主题。
+
+## 自动通知的本地授权
+
+自动收悉或成果通知必须在本地明确启用，并记录账号、收件人、适用事件、时段、去重和暂停条件。默认沿当前具体任务授权；新增设备由部署者配置。发送成功依据服务端核验，保留失败待办与恢复记录。
+
+## 文风与材料
+
+简短、自然、平等，直接说事实与下一步；避免无意义道歉、训斥和模板化对举。关系语气从真实往来判断，不能猜。核实收件人与提及人员的身份、隶属及称呼；称呼按用户确认的关系与偏好，默认自然、平等；职称使用需有真实往来或用户指定依据。当次用户明确指定的称呼优先。回应对方具体问题，未经核实不补充事实。机构已批准正式文案默认逐字附在个人落款之后；需要时说明协调人身份与来由，不擅改机构原文。
+
+研究更新依用户要求附PDF/源码；发送前核对实际附件数量、名称和版本。内部偏好文件和归档不作为邮件附件。
+
+## 执行与失败处理
+
+优先当前可用、可验证的Outlook服务接口，UI作为适当后备；不为追求代码路径改用另一发件账号。Outlook COM `Send`返回或本地 `Sent=true` 不能证明服务器发送成功。
+
+发送后在服务器Sent Items或等价服务端对象中核验对应收件人、主题、时间、正文/附件。状态不明先查服务器、草稿/发件箱及错误，避免盲目重发；确认原操作未完成后才按仍有效授权恢复。不得把Sent记录等同对方已阅读或收件确认。
+
+Outlook 卡住、COM 调用持续无响应或无法读取邮件状态时，先关闭现有 Outlook 进程并重新打开，再连接邮箱继续操作；不把首次卡住直接作为任务结束点。重启前保存本次正文、收件人及已有草稿/发送回执，停止挂起调用，避免恢复后重复执行。重启后先核对正确账号、已发送、发件箱及草稿；发送状态未明时先查证，确认尚未发送才沿原授权续发。恢复操作依据当前用户授权和实际运行权限执行。
+
+## 会议链接
+
+先读最新邮件/日历确认日期、时区和既定时段，检查已有链接。创建必要会议后检查时间及入会URL，再在正确线程发送。普通“发Zoom链接”不自动扩张为新日历邀请；用户要求日历/attendee时才执行对应操作。凭据或Duo需用户时只问缺少的认证步骤，不重新询问已授权发信动作。
+
+## 邮件权限与分工
+
+本工作流由九鼎判断邮件是否应回复，并负责最终审核和实际发送；其他模块默认没有回复判断或发送权限。本地存在学生收悉等明确授权时由九鼎沿其范围执行。其他模块可按九鼎提供的上下文提出专业意见或准备文稿，交九鼎裁决。
+
+九鼎负责准备任务输入：自行查阅真实邮件、核对线程及版本、下载附件并保存来源记录，再将具体文件路径、目标、范围、已确认决定和验收条件交给专业模块。专业模块聚焦特化工作，不把查邮箱或寻找输入当作默认前置任务。缺少材料回报九鼎补齐。
+
+## 长文本交付前删减
+
+长篇或长段文本完成初稿或本轮修改后、交付前，额外执行[JD-P030逐段删减](../defensive-prose-trim/SKILL.md)。
+
+## 已授权只读增量链
+
+用户授权的独立脚本读取新增邮件，新批交招风按[JD-P033](../event-information-triage/SKILL.md)分流。采集、去重和空轮零模型调用；实际回复判断、审核与发送归九鼎。安装、静默认证和运行入口按[JD-P032](../tool-connection-management/SKILL.md)。

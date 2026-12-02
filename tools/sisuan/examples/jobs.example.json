@@ -1,0 +1,10 @@
+{
+  "jobs": [
+    {
+      "id": "demo",
+      "name": "Synthetic example",
+      "progress_path": "progress.example.json"
+    }
+  ],
+  "archived_jobs": []
+}

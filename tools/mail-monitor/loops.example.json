@@ -1,0 +1,30 @@
+{
+  "environment": {
+    "CODEX_EVENT_THREAD": "YOUR_CONSUMER_CHAT_UUID",
+    "SCHOLAR_PROFILE_ID": "YOUR_PROFILE_ID",
+    "SCHOLAR_BASELINE": "../scholar-monitor/baseline.json",
+    "SCHOLAR_STATE": "../scholar-monitor/state"
+  },
+  "loops": {
+    "mail": {
+      "state_dir": "state",
+      "args": [
+        "graph_collect.py",
+        "--config",
+        "graph_config.json",
+        "--loop",
+        "--dispatch"
+      ]
+    },
+    "scholar": {
+      "state_dir": "../scholar-monitor/state",
+      "args": [
+        "../scholar-monitor/monitor.py",
+        "--loop",
+        "--dispatch",
+        "--cli",
+        "codex"
+      ]
+    }
+  }
+}

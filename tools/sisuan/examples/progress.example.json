@@ -1,0 +1,10 @@
+{
+  "status": "paused",
+  "completed": 20,
+  "total": 100,
+  "allocated": 0,
+  "elapsed_seconds": 120,
+  "updated_at": "2026-01-01T00:00:00Z",
+  "detail": "Synthetic example checkpoint",
+  "eta_seconds": 480
+}

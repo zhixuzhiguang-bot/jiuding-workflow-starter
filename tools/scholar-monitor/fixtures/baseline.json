@@ -1,0 +1,15 @@
+{
+  "schema_version": 2,
+  "observation_baseline": {
+    "citation_total": 10,
+    "paper_level_counts": {
+      "DemoProfile:A": 6,
+      "DemoProfile:B": 4
+    }
+  },
+  "pending_report_delta": {
+    "increase": 0,
+    "candidate_citing_paper_ids": []
+  },
+  "already_reported_citing_paper_ids": []
+}

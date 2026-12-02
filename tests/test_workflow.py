@@ -46,6 +46,14 @@ class WorkflowTests(unittest.TestCase):
         self.assertTrue(result['warnings'])
         self.assertEqual(json.loads((self.target/'local/task_registry.json').read_text())['roles'], {})
 
+    def test_tools_and_shared_protocol_docs_installed(self):
+        self.put('tools/demo/app.py', 'print("demo")\n')
+        self.put('skills/PROTOCOL_INDEX.md', '# Protocol index\n')
+        w.initialize(self.src, self.target)
+        self.assertEqual((self.target/'tools/demo/app.py').read_bytes(), (self.src/'tools/demo/app.py').read_bytes())
+        self.assertTrue((self.target/'.agents/skills/PROTOCOL_INDEX.md').exists())
+        self.assertEqual(w.doctor(self.target)['status'], 'ok')
+
     def test_existing_target_not_overwritten(self):
         self.target.mkdir()
         sentinel = self.target / 'keep.txt'

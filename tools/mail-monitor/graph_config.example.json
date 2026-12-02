@@ -1,0 +1,10 @@
+{
+  "auth_backend": "msal",
+  "client_id": "YOUR_REGISTERED_PUBLIC_CLIENT_UUID",
+  "tenant_id": "YOUR_TENANT_UUID",
+  "account": "reader@example.org",
+  "baseline_utc": "2026-01-01T00:00:00Z",
+  "interval_seconds": 1800,
+  "state_dir": "state",
+  "codex_cli": "codex"
+}

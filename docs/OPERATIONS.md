@@ -23,3 +23,11 @@ Separate system rules, stable preferences, durable context, project state, and o
 ## Recovery
 
 A recovery packet identifies the normative system file, current registry, sanitized durable memory, active project indexes, unresolved external actions, and local-only state references. Recovery does not replay actions, revive permissions, or promote history to current authority.
+
+## Conditional workflows
+
+- **Module succession:** use `module-handoff` when an authorized continuing role is replaced. It preserves three layers of history, actual reading coverage, capability probes, and one serial switch. Ordinary task delegation remains in `task-continuity`.
+- **Verification planning:** use `verification-design` when defining or simplifying acceptance checks. Select checks for specific errors and reuse valid evidence.
+- **Storage maintenance:** use `data-retention` when an authorized cleanup or retention review is due. One data owner maintains retention sets and executes storage changes. Succession transfers those records without initiating cleanup.
+
+These skills are installed automatically by the existing initializer. Keep populated reading ledgers, route registers, capability reports, retention sets, and acceptance records in the generated workspace's private `local/` area. The distribution provides generic instructions and blank state; deployments supply their actual authority and operational inputs.

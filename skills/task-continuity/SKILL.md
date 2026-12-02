@@ -1,16 +1,52 @@
 ---
 name: task-continuity
-description: Coordinate persistent assistant tasks, verify delegated returns, and prepare bounded handoffs or recovery packets. Use for continuing multi-role work, not ordinary one-step requests.
+description: Coordinate the user's persistent independent Tasks, assign scoped work and verify returns. For replacing a module or scheduled succession, use JD-P020.
+metadata:
+  protocol_id: JD-P014
 ---
 
-# Task Continuity
+# JD-P014 · 独立 Task 协作
 
-Use a persistent, visible task for a continuing role or substantial project. Do not let an ephemeral helper impersonate that task.
+本协议涉及公输代码任务链时，JD-P023 默认不启用，exploration 阶段不执行。仅在九章明确判断该任务链结果可信、任务链明确进入正式开工阶段，或 用户 明确确认启用三种条件之一成立后，加载并执行 [JD-P023 公输模块化开发、配对验证与任务闭环](../modular-coding/SKILL.md)，记录启用依据及范围。具体拆分方案和工程近似按该协议交 用户 确认；其余情形继续执行本协议。
 
-Resolve tasks by stable registry ID and status, not display title alone. Provide the objective, authoritative inputs, confirmed decisions, forbidden changes, deliverables, acceptance tests, reporting destination, and external-action boundary.
+九鼎只负责中枢。凡可交所属模块的工作，九鼎一律分派；普通执行、调试和后续跟进均由所属模块承接。九鼎负责目标拆分、分派、关键决定、验收、整合与交付，此前明确留给九鼎的权限仍由中枢执行。过程日志、代码和详细记录留在执行方及文件，中枢接收紧凑的结果与证据。正式持久模块使用可见、持续的独立 Task，其身份与轮换不能由临时 subagent 顶替；普通执行子任务可使用子代理，无需一律新建可见 chat。先查权威登记中的 thread ID、角色和退休状态，不按同名标题猜测；已有模块延续原 Task，一次故障不另造同名模块。
 
-Wait for an inspectable return. Verify files, facts, tests, and action state; `assigned` or `completed` labels are not evidence.
+- 九章负责研究问题、方法和论证；公输负责实现、计算和恢复，重明归公输负责图形；九尾负责教学；孔璋负责文字、不操作邮箱；洛书负责来源与长期记忆；无相负责日常数据目录、传输归档、核定清理和容量维护，按[JD-P031](../data-cleanup/SKILL.md)执行，公输确认活计算依赖并保留计算、实现与恢复责任。研究专项任务保持原归属。
+- 权威偏好位于 `本地输入绑定键 canonical_preferences（定义见 公共包LOCAL_INPUTS.md）`，同时检查工作区任务索引及最新交接登记。
+- 任务包写清目标、权威输入、已确认决定、禁止改动、交付路径、验收条件和回传线程，只传所需材料。
+- 派发后检查实际文件、运行状态和回传。通知遗漏时主动读取目标 Task 与交付目录；已派发或 completed 不等于成果验收。
+- 回传包含文件、事实证据、尚缺项、版本和外部动作状态。主线程核验后向用户自然语言汇报。
+- 正式启用 JD-P023 的任务链，由九章按其整链验收流程完成最终验证；涉及报告时同时核对 JD-P008 的数字与文字检查项。其他工程交付按 JD-P008 建立独立检查 Task。 修复后检查最终版本，交付确认后归档临时检查 Task。
 
-A handoff records verified completed work, open items, decisions and rationale, authoritative sources, workspace/version, pending external actions, local-only state references, risks, and one concrete next action. Historical records do not restore permissions or replay work.
+## 接到指令先拆分与归属
 
-Keep restricted payloads in approved local storage and pass references or sanitized summaries. State inaccessible history explicitly instead of calling a summary complete.
+先将用户指令拆成可交付事项，辨明依赖关系、负责模块、执行 Task 和审核责任，再派发。沿用现有模块分工；只有必要的独立执行单元才新建 Task，不能因并行、排队或容量问题把工作变成没有模块负责的孤立项目。
+
+专项 Task 是所属模块的执行分支。任务包及项目记录必须写明所属模块、负责人 thread ID、执行 Task 或子代理标识、交付路径与回传链。普通执行子任务可在该责任链下使用子代理。研究专项归九章负责研究问题、方法方案、进度和成果审核；计算实现需要时交公输。九鼎做跨模块协调、最终验收及获授权的对外交付，不绕过所属模块的专业审核。
+
+例如 PNAS 复现可为避免争用而另开执行 Task，但仍归九章管理，执行结果先回九章。工具界面的 Tasks 即使平级，也须在记录和实际回传中落实职责归属，不能声称工具已建立不存在的父子层级。已经拆出的任务优先补齐归属和接管，不重开或重跑已完成工作。
+
+需要换新模块、保存历史或定期接班时，执行 [JD-P020 模块交接与周期轮换](../module-handoff/SKILL.md)，不在本协议重复维护流程。本协议不新增发邮件或发布授权。
+
+## 邮件与输入准备的中枢职责
+按 [JD-P006 邮件权限与上下文](../email-workflow/SKILL.md)，九鼎独占邮件回复判断和发送职责，并先查阅、下载、核对来源后向模块提供完整任务材料。模块默认只执行获派的专业工作，缺材料向九鼎回报。
+## 权限预检与受阻交回中枢
+派发前检查模块是否具有完成已授权任务所需的文件访问、工具和登录会话；可通过现有受支持机制准备的输入和权限提前准备好。模块遇到权限或工具阻塞时，立即向九鼎交回已完成文件、权威版本、具体错误、剩余步骤和外部写入状态，不以等待审批代替交付。
+九鼎核对自身现有权限；能够在已授权范围内接续时，明确接管并通知模块停止对应写入，直接完成剩余操作和验收，避免重复上传、发送或覆盖。接管保留专业模块的内容审核责任。真正需要用户身份、产品强制审批或新增权限时，才汇总具体操作交用户处理；不改变安全控制来消除阻塞。
+
+模块正式换班时，沿[JD-P020接班实际权限与能力验收](../module-handoff/SKILL.md)比较前后任实际权限并做最小能力检查；一次交中枢处理配置差异，日常任务不重复索取已有授权。
+
+## 协议适用范围与交接入口
+日常派单依据[功能分类与模块适用矩阵](../PROTOCOL_FUNCTION_MATRIX.md)选用相关协议。按协议→场景/功能→模块职责→阅读清单的顺序分类。每次交接按[JD-P020](../module-handoff/SKILL.md)全文重读全部通用规则与权威长期偏好，以及本模块负责功能协议；条件功能触发后读，不相关不列必读。记录路径、版本/hash、实际阅读范围、时间和缺口；当轮必读未全文读完不验收切换。日常任务按需执行，邮件裁决和发送仍归九鼎。
+
+## 中枢上下文与普通执行委派
+
+九鼎必须先派给所属模块，由所属模块安排执行 Task 或子代理并负责后续跟进；九鼎保留目标、关键决定、进度、阻塞与验收结果。持久模块的正式身份及换班继续执行JD-P020；研究、计算与报销既有负责人保持，执行子任务的结果沿所属模块责任链审核。专门最终独立核验按JD-P008执行。
+
+## 模块工作风格入口
+
+派单时核对[各模块工作手册](../MODULE_WORK_HANDBOOK.md)的共同工作方式与对应模块条目，携带当前任务的权威输入、最新用户纠正和验收要求。手册集中维护职责、反复纠正和工作风格；具体步骤引用相关协议，项目参数留专项记录。
+
+## 统计研究与工程交接
+
+九章交付统计定义、理论和评价合同，公输交付实现、执行状态及恢复证据。双方按功能组核对输入输出衔接，结果不符再下钻。报告分别说明代表试跑、完整重复汇总和实际运行状态。调度与作业状态以有时间戳的回读为准，资源合同和实时配额存项目记录。涉及 HPC 时按 [JD-P028](../hpc-execution/SKILL.md) 协作。
