@@ -6,6 +6,13 @@ This is a local workflow starter for Codex, with portable roles, skills, private
 
 版本：`0.2.0`。包含JD-P001—033全部33项可迁移协议，保留原12技能目录；新增工具连接、事件分流与完整角色流程；详见 [操作指南](docs/OPERATIONS.md)。
 
+
+## 下载第二版
+
+**[直接下载 v0.2.0 安装包 ZIP](https://github.com/zhixuzhiguang-bot/jiuding-workflow-starter/releases/download/v0.2.0/jiuding-workflow-starter-0.2.0.zip)** · [版本页面与校验值](https://github.com/zhixuzhiguang-bot/jiuding-workflow-starter/releases/tag/v0.2.0)
+
+这是公开下载入口，无需 GitHub 账号。解压后按下方快速开始操作。分享时使用本公开仓库；内部系统库 codex-task-playbooks 为私有库。
+
 ## 快速开始
 
 需要 Python 3.10 或更高版本。初始化工具只使用标准库；各小工具的运行依赖按其README安装。
