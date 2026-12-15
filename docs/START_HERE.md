@@ -1,6 +1,18 @@
 # Jiuding
 
-## 一次启动
+## 在 Codex 里安装
+
+用 Codex 打开解压后的仓库根目录，在聊天框输入
+
+> 安装九鼎
+
+也可以输入“执行九鼎安装协议”。Codex 会运行安装程序，登记 18 个独立角色，核验派单和回传。看到 ready 就可以在同一聊天里输入“九鼎，帮我出一道小学数学题”。重复输入安装指令会复用原来的角色。首次运行使用已登录的 Codex CLI、Python 3.10+ 和模型额度。
+
+还没下载时，可在新目录的 Codex 聊天框直接输入
+
+> 安装 https://github.com/zhixuzhiguang-bot/jiuding-workflow-starter 里的九鼎，按仓库 AGENTS.md 执行。
+
+## 可选的命令行用法
 
 准备 Python 3.10+ 和已登录的 [Codex CLI](https://developers.openai.com/codex/cli/)，确认 `codex login status` 成功。在解压后的仓库根目录运行
 

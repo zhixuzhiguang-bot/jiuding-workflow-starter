@@ -1,14 +1,26 @@
 # Jiuding Workflow Starter
 
+## 在 Codex 里安装
+
+用 Codex 打开解压后的仓库根目录，在聊天框输入
+
+> 安装九鼎
+
+也可以输入“执行九鼎安装协议”。Codex 会运行安装程序，登记 18 个独立角色，核验派单和回传。看到 ready 就可以在同一聊天里输入“九鼎，帮我出一道小学数学题”。重复输入安装指令会复用原来的角色。首次运行使用已登录的 Codex CLI、Python 3.10+ 和模型额度。
+
+还没下载时，可在新目录的 Codex 聊天框直接输入
+
+> 安装 https://github.com/zhixuzhiguang-bot/jiuding-workflow-starter 里的九鼎，按仓库 AGENTS.md 执行。
+
 一个可在本地部署的 AI 工作流启动包。把协调、领域工作、持久记忆和独立核验分开，用少量文件与成熟流程保持工作连续性。
 
 This is a local workflow starter for Codex, with portable roles, skills, private-memory templates, and an offline initializer. It is **not** a standalone AI model, hosted service, or autonomous multi-agent server. You supply the host application, model access, and any service connections.
 
-版本 0.3.0，含 33 项协议和 18 个协作角色。
+版本 0.3.1，含 33 项协议和 18 个协作角色。
 
 **[下载当前版 ZIP](https://github.com/zhixuzhiguang-bot/jiuding-workflow-starter/archive/refs/heads/main.zip)** · [历史版本 0.2.0](https://github.com/zhixuzhiguang-bot/jiuding-workflow-starter/releases/tag/v0.2.0)
 
-## 一次启动
+## 可选的命令行用法
 
 准备 Python 3.10+ 和已登录的 [Codex CLI](https://developers.openai.com/codex/cli/)，确认 `codex login status` 成功。在解压后的仓库根目录运行
 
