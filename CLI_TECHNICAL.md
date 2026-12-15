@@ -1,6 +1,6 @@
-# Offline deployment CLI
+# Deployment CLI
 
-This is a Codex workflow starter, not an independent model or unattended agent runtime. Python 3.10+ and the standard library are sufficient. No commands install software, invoke a model, log in, create host tasks, send messages, schedule jobs, or push Git changes.
+This is a Codex workflow starter, not an independent model or unattended agent runtime. Python 3.10+ and the standard library are sufficient. init, doctor and scan are offline. start launches the installed router and uses authenticated Codex model turns. See [Start Here](docs/START_HERE.md).
 
 ## Commands
 
@@ -21,16 +21,17 @@ The default source is this script's repository parent, independent of the curren
 | Public input | New workspace |
 |---|---|
 | `templates/workspace/**` | `**` |
+| `tools/**` | `tools/**` |
 | `docs/**` | `docs/**` |
 | `skills/<name>/**` | `.agents/skills/<name>/**` |
 
 Each skill needs `SKILL.md` with `name` and `description` front matter. Repository-local `.agents/skills` follows the [official skills documentation](https://developers.openai.com/codex/skills/). AGENTS.md should link to `docs/START_HERE.md`. This script copies instructions only; host discovery and access depend on the installed host.
 
-When absent from the template, init supplies `local/config.json` (`version: 1`, `runtime: host-managed`), `local/task_registry.json` (`version: 1`, `roles: {}`), and `local/memory.md`. It appends the `/local/` Git ignore rule after template ignore rules. Never put credentials in any of these files. Create the role tasks yourself in your host, then register the roles locally; this tool does not resolve or validate remote task IDs.
+When absent from the template, init supplies `local/config.json` (`version: 1`, `runtime: host-managed`), `local/task_registry.json` (`version: 1`, `roles: {}`), and `local/memory.md`. It appends the `/local/` Git ignore rule after template ignore rules. Never put credentials in any of these files. Run start for registration and jiuding.py status for host verification.
 
 ## Safety and checks
 
-All copy inputs are limited to the three public directories above. The initializer does not read home configuration or personal datasets. Source and destination ancestor links, Windows reparse points/junctions, special files, destination collisions, nonportable reserved names, and files larger than 2 MiB are rejected. Files are copied as bytes without executing their contents. Do not run the tool while another process is modifying the source or target tree: portable standard-library checks are not a hostile-concurrency filesystem sandbox.
+All copy inputs are limited to the listed public directories above. The initializer does not read home configuration or personal datasets. Source and destination ancestor links, Windows reparse points/junctions, special files, destination collisions, nonportable reserved names, and files larger than 2 MiB are rejected. Files are copied as bytes without executing their contents. Do not run the tool while another process is modifying the source or target tree: portable standard-library checks are not a hostile-concurrency filesystem sandbox.
 
 Doctor reads the workspace, checks required files, basic JSON schemas, skill front matter, relative documentation links, and a conservative ignore rule. It rejects ignore negations rather than attempting to implement Git's full matching semantics. It does not contact the host, verify login, check model access, prove that role IDs exist, or determine whether local files are already tracked by Git. Empty roles produce a warning, not an error.
 
@@ -38,7 +39,7 @@ Scan inspects regular UTF-8 working-tree files, including untracked files. It fl
 
 This is a conservative heuristic, not proof of privacy. False positives and undetected private prose are possible. Review every release file and Git history manually; do not publish initialized workspaces or use a no-findings result as automatic permission to publish. Scan does not build archives or upload anything. A separate release process must package only the reviewed public tree.
 
-All commands print JSON. Exit codes: `0` planned/initialized/doctor-ok/no-findings; `1` doctor errors or scan findings; `2` invalid input, path refusal, or I/O failure. Safety errors avoid dumping file contents or secret values.
+Offline commands print JSON. Exit codes: `0` planned/initialized/doctor-ok/no-findings; `1` doctor errors or scan findings; `2` invalid input, path refusal, or I/O failure. Safety errors avoid dumping file contents or secret values.
 
 ## Tests
 

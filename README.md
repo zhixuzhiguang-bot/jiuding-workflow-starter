@@ -4,30 +4,31 @@
 
 This is a local workflow starter for Codex, with portable roles, skills, private-memory templates, and an offline initializer. It is **not** a standalone AI model, hosted service, or autonomous multi-agent server. You supply the host application, model access, and any service connections.
 
-版本：`0.2.0`。包含JD-P001—033全部33项可迁移协议，保留原12技能目录；新增工具连接、事件分流与完整角色流程；详见 [操作指南](docs/OPERATIONS.md)。
+版本 0.3.0，含 33 项协议和 18 个协作角色。
 
+**[下载当前版 ZIP](https://github.com/zhixuzhiguang-bot/jiuding-workflow-starter/archive/refs/heads/main.zip)** · [历史版本 0.2.0](https://github.com/zhixuzhiguang-bot/jiuding-workflow-starter/releases/tag/v0.2.0)
 
-## 下载第二版
+## 一次启动
 
-**[直接下载 v0.2.0 安装包 ZIP](https://github.com/zhixuzhiguang-bot/jiuding-workflow-starter/releases/download/v0.2.0/jiuding-workflow-starter-0.2.0.zip)** · [版本页面与校验值](https://github.com/zhixuzhiguang-bot/jiuding-workflow-starter/releases/tag/v0.2.0)
-
-这是公开下载入口，无需 GitHub 账号。解压后按下方快速开始操作。分享时使用本公开仓库；内部系统库 codex-task-playbooks 为私有库。
-
-## 快速开始
-
-需要 Python 3.10 或更高版本。初始化工具只使用标准库；各小工具的运行依赖按其README安装。
-
-下载本仓库 ZIP 并解压，或使用 Git 克隆。进入仓库目录后运行：
+准备 Python 3.10+ 和已登录的 [Codex CLI](https://developers.openai.com/codex/cli/)，确认 `codex login status` 成功。在解压后的仓库根目录运行
 
 ```sh
-python scripts/workflow.py init my-assistant --dry-run
-python scripts/workflow.py init my-assistant
-python scripts/workflow.py doctor my-assistant
+python scripts/workflow.py start my-assistant
 ```
 
-Windows 也可以将 `python` 换成 `py -3`。目标目录必须不存在，且其父目录必须已经存在。工具拒绝覆盖已有工作区。也可使用仓库外的绝对路径；不要使用含 `..` 的路径。上面的 `my-assistant/` 已列入本仓库 Git 忽略规则，仍然是私人工作区，不能打包分享。
+首次启动自动安装协议和工具源码，为 18 个角色逐个创建持久 Codex 会话，保存 ID，并实际跑一轮中枢派单、研究模块计算、中枢收回的随机测试。联网调用模型并消耗额度。看到 `"status": "ready"` 后进入工作区
 
-随后在 Codex 中打开 `my-assistant` 目录，阅读其中的 `AGENTS.md` 与 `docs/START_HERE.md`。根据需要建立独立的协调、执行、记忆和核验 Tasks，并在本地登记它们。工具不会替你创建账号、Task 或自动化。
+```sh
+cd my-assistant
+python jiuding.py ask "请研究模块算出 12、15、24 的平均数，并说明方法"
+python jiuding.py dispatch research engineering "请计算 53 乘 17 并给出算式" --id sample-01
+python jiuding.py status
+python jiuding.py test
+```
+
+`ask` 由中枢选择一个专业模块。用 `dispatch 发起角色 接收角色 任务` 指定任意两个不同角色。发起方在原会话派单，接收方处理，路由器把完整结果送回发起方复核。输出中的 `result` 是执行结果，`final` 是发起方答复。角色键见 [roles.json](templates/workspace/roles.json)。Windows 可将 python 换成 py -3。
+
+重复运行同版 start 会核对并复用已有会话。status 逐个核实宿主登记，test 重新实测通信。使用新目录安装本版，保留旧工作区。只需离线复制文件时用 `python scripts/workflow.py init my-assistant`，随后用 start 启用协作。各工具额外依赖见 [工具说明](tools/README.md)。
 
 ## 包含什么
 
@@ -63,4 +64,8 @@ python -B -m unittest discover -s tests -v
 
 ## 完整协议与工具
 
-[33项协议入口](skills/PROTOCOL_INDEX.md)和[本地输入绑定](skills/LOCAL_INPUTS.md)随初始化安装。若发行目录含tools/，初始化器会把源码和配置样例一并复制到工作区tools/。工具实际安装、基础功能测试和认证步骤由各工具README说明。新设备填写本地账号与角色配置后再启用外部连接；脚本采集/空轮与模型语义处理分开。
+[33项协议入口](skills/PROTOCOL_INDEX.md)和[本地输入绑定](skills/LOCAL_INPUTS.md)随初始化安装。若发行目录含tools/，初始化器会把源码和配置样例一并复制到工作区tools/。工具实际安装、基础功能测试和认证步骤由各工具README说明。新设备按需配置外部连接；脚本采集/空轮与模型语义处理分开。
+
+## 安装验收
+
+从仓库根目录执行 `python tests/live_install.py NEW_DIRECTORY` 可在全新目录和独立 Python 环境中复核创建、重启、派单、回传和重复任务拦截。会创建另一套测试会话并使用模型额度，建议仅在发行验收时运行。

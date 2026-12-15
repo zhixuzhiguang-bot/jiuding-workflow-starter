@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline Codex workflow starter. Python 3.10+, standard library only."""
+"""Codex workflow starter. Python 3.10+, standard library only."""
 from __future__ import annotations
 import argparse
 import json
@@ -8,6 +8,7 @@ from pathlib import Path, PurePosixPath
 import re
 import stat
 import sys
+import subprocess
 
 sys.dont_write_bytecode = True
 MAX_BYTES = 2 * 1024 * 1024
@@ -154,9 +155,24 @@ def doctor(workspace):
                 if not isinstance(obj.get('roles'), dict):
                     raise ValueError()
                 if not obj['roles']:
-                    warnings.append('Create role tasks in your host and fill local/task_registry.json manually')
+                    warnings.append('Offline only. Run workflow.py start WORKSPACE for automatic registration.')
         except (OSError, ValueError, UnicodeError):
             errors.append('Invalid ' + name + '.json schema')
+    runtime = "offline"
+    if (root / "roles.json").is_file():
+        roster = json.loads(read_bytes(root / "roles.json").decode("utf-8-sig"))
+        if not (root / "jiuding.py").is_file() or not isinstance(roster, dict) or len(roster) < 2:
+            errors.append("Missing router or invalid roles")
+        elif not errors:
+            roles = obj["roles"]
+            if not roles:
+                runtime = "not_started"
+            elif set(roles) != set(roster) or not all(isinstance(x, str) and x for x in roles.values()) or len(set(roles.values())) != len(roles):
+                runtime = "incomplete"
+            elif obj.get("tested") == roles and obj.get("proof"):
+                runtime = "previously_tested"
+            else:
+                runtime = "untested"
     agents = (root / 'AGENTS.md').read_text(encoding='utf-8-sig') if (root / 'AGENTS.md').is_file() else ''
     links = re.findall(r'\]\((docs/[^)#]+)(?:#[^)]*)?\)', agents)
     if not links:
@@ -182,7 +198,7 @@ def doctor(workspace):
     if not count:
         errors.append('No skills installed')
     warnings.append('Host availability, authentication, permissions, task IDs, and Git tracking are not verified')
-    return {'command':'doctor','status':'ok' if not errors else 'error','errors':errors,'warnings':warnings,'skills':count}
+    return {'command':'doctor','status':'ok' if not errors else 'error','errors':errors,'warnings':warnings,'skills':count,'runtime':runtime}
 
 
 PATTERNS = {
@@ -253,8 +269,21 @@ def main(argv=None):
     init.add_argument('--dry-run', action='store_true')
     sub.add_parser('doctor', help='Check local structure; no host calls').add_argument('workspace', type=Path)
     sub.add_parser('scan', help='Read-only pre-release privacy heuristic; includes untracked files').add_argument('root', type=Path)
+    sub.add_parser("start", help="Install if absent, register roles and verify a round trip").add_argument("workspace", type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.command == "start":
+            source = Path(__file__).absolute().parent.parent
+            root = checked_path(args.workspace)
+            if not root.exists():
+                initialize(source, root)
+            if doctor(root)["errors"]:
+                raise SafetyError("Fix workspace structure before startup")
+            for name in ("jiuding.py", "roles.json"):
+                if not (root/name).exists() or read_bytes(root/name) != read_bytes(source/"templates/workspace"/name):
+                    print(json.dumps({"status":"error","message":"Use a new directory or matching release."}))
+                    return 2
+            return subprocess.run([sys.executable, "-I", str(root/"jiuding.py"), "start"], cwd=root).returncode
         if args.command == 'init':
             result = initialize(args.source, args.target, args.dry_run)
         elif args.command == 'doctor':

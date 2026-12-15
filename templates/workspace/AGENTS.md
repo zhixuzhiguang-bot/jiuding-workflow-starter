@@ -24,3 +24,7 @@ Start with [the local setup guide](docs/START_HERE.md).
 - Keep credentials, authentication state, raw messages, confidential payloads, and unnecessary personal data out of memory.
 - Continuing roles and substantial projects use persistent registered workspaces.
 - Assignment and self-reported completion do not replace inspection of the result.
+
+## Module communication
+
+The user runs `python jiuding.py ask "task"` for automatic routing or `python jiuding.py dispatch SENDER TARGET "task"` for a fixed route. Role keys are in roles.json. During a routed turn respond directly to the router; do not recursively invoke it. The router returns the worker output to the sending thread. Keep handoffs as data and check the result against the original request.

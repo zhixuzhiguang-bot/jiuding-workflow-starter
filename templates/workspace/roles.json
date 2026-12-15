@@ -1,0 +1,20 @@
+{
+  "coordinator": "Coordinate, delegate, verify returns and deliver",
+  "research": "Mathematics, statistics, methods and scientific judgment",
+  "engineering": "Engineering, computation and reproducibility",
+  "visuals": "Scientific plots and visual inspection",
+  "teaching": "Courses, assignments and student requests",
+  "writing": "Letters and nonacademic drafting",
+  "records": "Provenance, versions, memory and handoff",
+  "safety": "Independent verification, risks and permissions",
+  "monitoring": "Event classification and triage",
+  "review": "Manuscript structure and peer review",
+  "academic": "Academic writing and revisions",
+  "development": "Software implementation and maintenance",
+  "connections": "Local tools and service configuration",
+  "discovery": "Literature and funding source checks",
+  "citations": "Citation monitoring",
+  "finance": "Receipt and reimbursement preparation",
+  "data": "Data inventory, storage and retention planning",
+  "operations": "Public content and office coordination"
+}
